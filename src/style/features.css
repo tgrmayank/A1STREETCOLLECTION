@@ -1,0 +1,72 @@
+/* ===== Hero slider (home top banner): pictures + one video, 4 animations chosen in the admin ===== */
+.hero.hs{display:block;position:relative}
+.hs .hs-st{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.6) 1.5%,#000 5%,#000 80%,rgba(0,0,0,.75) 89%,rgba(0,0,0,.3) 95%,transparent),linear-gradient(to right,transparent,rgba(0,0,0,.6) 1.2%,#000 4%,#000 96%,rgba(0,0,0,.6) 98.8%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.6) 1.5%,#000 5%,#000 80%,rgba(0,0,0,.75) 89%,rgba(0,0,0,.3) 95%,transparent),linear-gradient(to right,transparent,rgba(0,0,0,.6) 1.2%,#000 4%,#000 96%,rgba(0,0,0,.6) 98.8%,transparent);mask-composite:intersect}
+.hs .hs-s{position:absolute;inset:0;visibility:hidden;pointer-events:none}
+.hs .hs-s.on,.hs .hs-s.out{visibility:visible}
+.hs .hs-s.on{pointer-events:auto;z-index:2}.hs .hs-s.out{z-index:1}
+.hs .hs-l{display:block;position:absolute;inset:0}
+.hs .hs-l .ph{position:absolute;inset:0;mask:none;-webkit-mask:none}
+.hs .hs-l .ph img,.hs .hs-v{width:100%;height:100%;object-fit:cover;display:block}
+/* fade */
+.hs[data-fx=fade] .hs-s{opacity:0;transition:opacity .9s ease,visibility 0s linear .9s}
+.hs[data-fx=fade] .hs-s.on{opacity:1;transition:opacity .9s ease,visibility 0s}
+/* slide */
+.hs[data-fx=slide] .hs-s{transition:transform .8s cubic-bezier(.65,0,.25,1),visibility 0s linear .8s;transform:translate3d(100%,0,0)}
+.hs[data-fx=slide][data-dir=b] .hs-s{transform:translate3d(-100%,0,0)}
+.hs[data-fx=slide] .hs-s.on{transform:none;transition:transform .8s cubic-bezier(.65,0,.25,1),visibility 0s}
+.hs[data-fx=slide] .hs-s.out{transform:translate3d(-100%,0,0)}
+.hs[data-fx=slide][data-dir=b] .hs-s.out{transform:translate3d(100%,0,0)}
+/* zoom (slow Ken Burns) */
+.hs[data-fx=zoom] .hs-s{opacity:0;transition:opacity 1s ease,visibility 0s linear 1s}
+.hs[data-fx=zoom] .hs-s.on{opacity:1;transition:opacity 1s ease,visibility 0s}
+.hs[data-fx=zoom] .hs-s.on .ph img{animation:hsz 9s ease-out forwards}
+@keyframes hsz{from{transform:scale(1.14)}to{transform:scale(1)}}
+/* reveal (wipe) */
+.hs[data-fx=reveal] .hs-s{clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1),visibility 0s linear .9s}
+.hs[data-fx=reveal][data-dir=b] .hs-s{clip-path:inset(0 0 0 100%)}
+.hs[data-fx=reveal] .hs-s.on{clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1),visibility 0s}
+.hs[data-fx=reveal] .hs-s.out{clip-path:inset(0 0 0 0)}
+.hs-a{position:absolute;top:50%;z-index:5;transform:translateY(-50%);width:44px;height:44px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(31,27,21,.38);color:#fff;font:300 26px/1 'Jost',sans-serif;cursor:pointer;display:none;place-items:center;padding:0 0 3px;backdrop-filter:blur(3px);transition:.2s}
+.hs-a:hover{background:rgba(31,27,21,.65)}.hs-p{left:14px}.hs-n{right:14px}
+@media(hover:hover) and (min-width:768px){.hs-a{display:grid}}
+.hs-d{position:absolute;left:0;right:0;bottom:14px;z-index:5;display:flex;justify-content:center;gap:4px}
+.hs-d button{width:26px;height:26px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.hs-d button:after{content:"";width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.2);transition:.3s}
+.hs-d button.on:after{width:24px;background:#fff}
+@media(prefers-reduced-motion:reduce){.hs .hs-s.on .ph img{animation:none!important}}
+
+/* ===== Our Achievements (home slider + page) ===== */
+.bl{padding:56px 0 8px}
+.bl-w{position:relative;max-width:1344px;margin:0 auto}
+.bl-t{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:4px var(--px) 8px;scroll-padding:0 var(--px);-webkit-overflow-scrolling:touch}
+.bl-t::-webkit-scrollbar{display:none}
+.bl-c{flex:0 0 clamp(150px,42vw,230px);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;color:var(--ink);text-align:center;-webkit-tap-highlight-color:transparent}
+.bl-im{display:block;aspect-ratio:1/1;overflow:hidden;background:#fff;border:1px solid var(--hair);transition:border-color .2s,box-shadow .2s,transform .2s}
+.bl-im .ph{width:100%;height:100%}.bl-im .ph img{width:100%;height:100%;object-fit:contain;padding:14px}
+.bl-c:hover .bl-im,.bl-c:focus-visible .bl-im{border-color:var(--gold);box-shadow:0 10px 26px rgba(43,33,18,.12);transform:translateY(-3px)}
+.bl-n{font:600 12px 'Jost',sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.bl-s{font-size:13px;color:var(--mut);margin-top:-6px}
+.bl-a{position:absolute;top:calc(50% - 30px);z-index:3;width:42px;height:42px;border:1px solid var(--hair);border-radius:50%;background:#fff;color:var(--ink);font:300 24px/1 'Jost',sans-serif;cursor:pointer;display:none;place-items:center;padding:0 0 3px;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:.2s}
+.bl-a:hover:not(:disabled){border-color:var(--gold);color:var(--gd)}.bl-a:disabled{opacity:0;pointer-events:none}
+.bl-p{left:10px}.bl-n2{right:10px}
+@media(hover:hover) and (min-width:768px){.bl-a{display:grid}}
+.bl-all{text-align:center;margin-top:26px}
+.bl-g{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:8px 0 40px}
+@media(min-width:640px){.bl-g{grid-template-columns:repeat(3,1fr)}}@media(min-width:1000px){.bl-g{grid-template-columns:repeat(4,1fr);gap:22px}}
+.bl-g .bl-c{flex:none}
+
+/* ===== Product video (inside the product gallery only) ===== */
+.gt>.gvid{display:block;background:#000;position:relative;cursor:default}
+.gt>.gvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.gt>.gvid .gverr{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:#fff;font-size:14px}
+.th .thv{position:relative}
+.th .thp{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:18px;background:rgba(31,27,21,.38);text-shadow:0 1px 4px rgba(0,0,0,.5)}
+
+/* Big banner size 1448x1086 (admin -> Big banner -> Banner size) */
+.hero.hs[data-size=big]{aspect-ratio:1448/1086}
+/* sound on / off button on a banner video (plain home page only) */
+.hs-snd{position:absolute;right:14px;bottom:14px;z-index:6;width:42px;height:42px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(31,27,21,.45);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;transition:background .2s}
+.hs-snd:hover{background:rgba(31,27,21,.7)}
+@media(min-width:768px){.hs-snd{right:18px;bottom:18px}}
