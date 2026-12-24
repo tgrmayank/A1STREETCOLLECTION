@@ -602,3 +602,22 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .hero{aspect-ratio:1672/941;max-height:none;max-width:1280px;margin:0 auto;background:var(--bg);border:0;outline:0}
 .hero .ph{border:0;background:none;-webkit-mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.6) 1.5%,#000 5%,#000 80%,rgba(0,0,0,.75) 89%,rgba(0,0,0,.3) 95%,transparent),linear-gradient(to right,transparent,rgba(0,0,0,.6) 1.2%,#000 4%,#000 96%,rgba(0,0,0,.6) 98.800%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.6) 1.5%,#000 5%,#000 80%,rgba(0,0,0,.75) 89%,rgba(0,0,0,.3) 95%,transparent),linear-gradient(to right,transparent,rgba(0,0,0,.6) 1.2%,#000 4%,#000 96%,rgba(0,0,0,.6) 98.800%,transparent);mask-composite:intersect}
 .hero .ph img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Header fit: a wide logo or a long store name must never push the icons off screen */
+header .nav>.logo{min-width:0;flex:0 1 auto}
+header .nav>.logo>span{min-width:0}
+header .nav>div:last-child{flex:none}
+header img.lm{max-width:120px}
+@media(max-width:599px){
+  header img.lm{max-width:52px}
+  header .nav>.logo>span{white-space:normal;line-height:1.15;overflow-wrap:anywhere}
+  header .nav>.logo small{margin-top:3px}
+}
+@media(max-width:359px){
+  header img.lm{max-width:36px}
+  header .nav>.logo{gap:6px;font-size:12px;letter-spacing:.02em;overflow-wrap:normal}
+  header .nav>.logo>span{overflow-wrap:normal}
+  header .nav>div:last-child{gap:2px!important}
+  header .ib{width:30px}
+  header .nav.w{padding-left:10px;padding-right:10px}
+}
